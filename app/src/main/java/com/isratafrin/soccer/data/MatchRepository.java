@@ -1,0 +1,21 @@
+package com.isratafrin.soccer.data;
+
+import com.isratafrin.soccer.model.Match;
+import java.util.List;
+
+/**
+ * MatchRepository — extends Repository<Match>
+ */
+public class MatchRepository extends Repository<Match> {
+
+    public List<Match> filterByTeam(String team) {
+        return filter(match ->
+                match.getHomeTeam().equalsIgnoreCase(team) ||
+                match.getAwayTeam().equalsIgnoreCase(team)
+        );
+    }
+
+    public List<Match> filterByLeague(String league) {
+        return filter(match -> match.getLeague().equalsIgnoreCase(league));
+    }
+}
